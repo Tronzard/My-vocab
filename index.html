@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tronzard's List</title>
+<meta name="claude:search" content="German vocabulary trainer for levels A1 and A2, a flashcard and word list site. Browse nouns, verbs, adjectives and other words as a list or as cards, search in German or English, hide either language to test yourself, and click a word for a popup with its translation, example sentence, synonyms and opposites. Ticked words collect in a My words tab with the German hidden. Pastel and dark colour themes.">
+<script>
+// saved palette first, otherwise follow the light/dark setting
+(function(){var r=document.documentElement,p=null;try{p=JSON.parse(localStorage.getItem('wk-theme'))}catch(e){}
+if(!p){var t=r.getAttribute('data-theme');p=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'sky'}
+r.setAttribute('data-palette',p)})()
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-list">
+<header class="nav">
+  <div class="nav-in">
+    <div class="nav-left">
+      <a class="brand" id="brand" href="#a1-all"><span class="logo">TL</span><span class="brand-text">Tronzard's List</span></a>
+    </div>
+    <div class="nav-right">
+      <nav class="levels" aria-label="Level">
+        <a href="#a1-all" data-level="a1"><b>A1</b><span>Beginner</span></a>
+        <a href="#a2-all" data-level="a2"><b>A2</b><span>Elementary</span></a>
+      </nav>
+      <div class="theme">
+        <button class="theme-btn" id="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" aria-label="Change colour theme" title="Colour theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg></button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
+          <p aria-hidden="true">Pastel</p>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette="sky"><span class="sw" style="--a:#3b82c4;--b:#dcedfd"></span>Sky<span class="tick">✓</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette="coffee"><span class="sw" style="--a:#9a6a43;--b:#f0e1cf"></span>Coffee<span class="tick">✓</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette="matcha"><span class="sw" style="--a:#4f9466;--b:#dbeedd"></span>Matcha<span class="tick">✓</span></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette="lavender"><span class="sw" style="--a:#7563cf;--b:#e7e2fb"></span>Lavender<span class="tick">✓</span></button>
+          <hr>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette="dark"><span class="sw" style="--a:#6aa6e6;--b:#18202a"></span>Dark<span class="tick">✓</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="subnav">
+    <nav class="nav-links" aria-label="Pages">
+      <a href="#a1-all" data-page="all">All words</a>
+      <a href="#a1-nouns" data-page="nouns">Nouns</a>
+      <a href="#a1-verbs" data-page="verbs">Verbs</a>
+      <a href="#a1-adjectives" data-page="adjectives">Adjectives</a>
+      <a href="#a1-other" data-page="other">Other words</a>
+      <a href="#a1-mine" data-page="mine">My words</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <span class="pill"><span id="level-tag" class="pill-level">A1</span><span id="count"></span> <span id="unit">words</span></span>
+    <h1 id="title">German words</h1>
+    <p id="lead"></p>
+    <div class="ctls">
+      <button class="ctl" type="button" id="hide-de" aria-pressed="false">Hide German</button>
+      <button class="ctl" type="button" id="hide-en" aria-pressed="false">Hide English</button>
+      <button class="ctl" type="button" id="hide-known" aria-pressed="false">Hide words I know</button>
+      <span class="progress" id="progress" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="bar" id="bar">
+    <div class="bar-row">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Search" aria-label="Search in German or English" autocomplete="off">
+      </label>
+      <div class="views" role="group" aria-label="Word layout">
+        <button type="button" data-view="list" aria-pressed="true" aria-label="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/></svg><span>List</span></button>
+        <button type="button" data-view="cards" aria-pressed="false" aria-label="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Cards</span></button>
+      </div>
+    </div>
+    <nav class="jump" id="jump" aria-label="Jump to section"></nav>
+  </div>
+
+  <div id="words"></div>
+  <p class="empty hidden" id="empty">No words match. Try another search, or show the words you know again.</p>
+</main>
+
+<footer class="footer">Made by <b>Tronzard</b></footer>
+
+<dialog class="pop" id="pop" aria-labelledby="pop-word">
+  <div class="pop-head">
+    <div><div class="tags" id="pop-tags"></div><h2 id="pop-word" lang="de" tabindex="-1"></h2><p class="meaning" id="pop-en"></p></div>
+    <button class="round say" type="button" data-say="word" aria-label="Listen to the word" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+    <button class="round" type="button" id="pop-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="pop-body" id="pop-body"></div>
+  <div class="pop-foot">
+    <button class="round" type="button" id="prev" aria-label="Previous word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="learn" type="button" id="learn" aria-pressed="false">I know this word</button>
+    <button class="round" type="button" id="next" aria-label="Next word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+
+<script src="words-a1.js"></script>
+<script src="words-a2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
